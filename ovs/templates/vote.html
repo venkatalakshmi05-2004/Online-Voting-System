@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Vote{% endblock %}
+
+{% block content %}
+<section class="page-hero bg-vote">
+  <div class="page-hero-inner">
+    <h1>Cast Your Vote</h1>
+    {% if election %}
+    <p>{{ election.title }} &middot; {{ election.start_date }} to {{ election.end_date }}</p>
+    {% endif %}
+  </div>
+</section>
+
+<div class="card-shell">
+  <div class="glass-card" style="margin-bottom:28px;">
+    <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between;">
+      <div>
+        <span class="chip">🗳️ Election Status:
+          <strong style="margin-left:4px;">{{ election.status if election else 'Not configured' }}</strong>
+        </span>
+      </div>
+      <div>
+        {% if user.has_voted %}
+          <span class="chip" style="color:var(--green-600); border-color:#b7e8c9;">✅ You have already voted</span>
+        {% elif election and election.status == 'Open' %}
+          <span class="chip" style="color:var(--indigo-600);">🔓 Voting is open — select a candidate below</span>
+        {% else %}
+          <span class="chip" style="color:var(--amber-600);">⏸️ Voting is currently closed</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  {% if user.has_voted %}
+    <div class="glass-card text-center">
+      <div class="big-icon" style="font-size:3rem;">🎉</div>
+      <h2>Thank you for voting, {{ user.name }}!</h2>
+      <p>Your vote has already been recorded for this demo election. Duplicate voting is not permitted.</p>
+      <a href="{{ url_for('results') }}" class="btn btn-primary">View Live Results</a>
+    </div>
+  {% elif not election or election.status != 'Open' %}
+    <div class="glass-card text-center">
+      <div class="big-icon" style="font-size:3rem;">⏸️</div>
+      <h2>Voting is not currently open</h2>
+      <p>Please check back once the administrator opens this demo election for voting.</p>
+    </div>
+  {% else %}
+    <form id="voteForm" method="POST" action="{{ url_for('vote') }}">
+      <div class="grid grid-4">
+        {% for c in candidates %}
+        <div class="candidate-card vote-card" data-candidate-name="{{ c.name }} ({{ c.party }})">
+          <label>
+            <input type="radio" name="candidate_id" value="{{ c.id }}">
+            <div class="candidate-photo-band">
+              {% if c.image %}
+                <img class="candidate-photo" src="{{ url_for('static', filename='images/candidates/' ~ c.image) }}" alt="{{ c.name }}">
+              {% else %}
+                <img class="candidate-photo" src="{{ url_for('static', filename='images/icons/avatar-placeholder.svg') }}" alt="Candidate avatar">
+              {% endif %}
+              <span class="candidate-symbol-badge">{{ c.symbol }}</span>
+            </div>
+            <div class="candidate-body">
+              <h3>{{ c.name }}</h3>
+              <span class="candidate-party">{{ c.party }}</span>
+              <p>{{ c.description }}</p>
+            </div>
+          </label>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="text-center" style="margin-top:32px;">
+        <button type="submit" id="submitVoteBtn" class="btn btn-purple">Submit Vote</button>
+      </div>
+    </form>
+  {% endif %}
+</div>
+
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal-box">
+    <h3>Confirm Your Vote</h3>
+    <p>You are about to vote for:</p>
+    <p class="modal-candidate-name" id="modalCandidateName"></p>
+    <p style="font-size:0.85rem; margin-top:10px;">This action cannot be undone. Please confirm your selection.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" id="modalCancel">Cancel</button>
+      <button type="button" class="btn btn-purple" id="modalConfirm">Confirm Vote</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

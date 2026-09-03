@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Online Voting System{% endblock %} | OVS Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+{% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+<div class="demo-ribbon">DEMONSTRATION / ACADEMIC SYSTEM — NOT AN OFFICIAL ELECTION COMMISSION OF INDIA PLATFORM</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="{{ url_for('index') }}" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="20" width="40" height="24" rx="3" fill="url(#boxGrad)"/>
+          <rect x="4" y="20" width="40" height="6" rx="3" fill="#0b1233" opacity="0.25"/>
+          <path d="M10 20 L24 6 L38 20" stroke="url(#lidGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <rect x="20" y="12" width="8" height="14" rx="2" fill="#fff"/>
+          <path d="M24 12 L24 4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M20 6 L24 2 L28 6" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <defs>
+            <linearGradient id="boxGrad" x1="4" y1="20" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#5B5FEF"/><stop offset="1" stop-color="#8B5CF6"/>
+            </linearGradient>
+            <linearGradient id="lidGrad" x1="10" y1="6" x2="38" y2="20" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#22D3EE"/><stop offset="1" stop-color="#5B5FEF"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-title">Online Voting System</span>
+        <span class="brand-sub">Your Voice. Your Vote. Your Future.</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('register') }}">Voter Registration</a>
+      <a href="{{ url_for('login') }}">Voter Login</a>
+      <a href="{{ url_for('voter_search') }}">Voter ID Search</a>
+      <a href="{{ url_for('apply_voter_id') }}">Apply for Voter ID</a>
+      <a href="{{ url_for('vote') }}">Vote</a>
+      <a href="{{ url_for('candidates') }}">Candidates</a>
+      <a href="{{ url_for('results') }}">Results</a>
+      {% if is_logged_in %}
+        <a href="{{ url_for('logout') }}" class="nav-cta nav-cta-logout">Logout ({{ current_user.split(' ')[0] }})</a>
+      {% else %}
+        <a href="{{ url_for('admin_login') }}" class="nav-cta">Admin Login</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-stack">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">
+            <span>{{ message }}</span>
+            <button class="flash-close" onclick="this.parentElement.remove()">&times;</button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="brand-title footer-brand">Online Voting System</div>
+      <p>An academic demonstration platform built to illustrate secure digital voting concepts.
+         Not affiliated with the Election Commission of India.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="{{ url_for('candidates') }}">Candidates</a>
+      <a href="{{ url_for('results') }}">Results</a>
+      <a href="{{ url_for('voter_search') }}">Voter ID Search</a>
+    </div>
+    <div class="footer-col">
+      <h4>Official Resources</h4>
+      <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener">ECI Voters' Services Portal</a>
+      <a href="https://eci.gov.in/" target="_blank" rel="noopener">Election Commission of India</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© {{ now_year }} Online Voting System — Demo Project. All sample data is fictional.</div>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

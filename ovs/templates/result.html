@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Results{% endblock %}
+
+{% block content %}
+<section class="page-hero bg-results">
+  <div class="page-hero-inner">
+    <h1>Election Results</h1>
+    {% if election %}<p>{{ election.title }}</p>{% endif %}
+  </div>
+</section>
+
+<div class="card-shell">
+  <div class="chip" style="margin-bottom:24px;">📅 Results updated: {{ updated_at }} &middot; Status:
+    <strong style="margin-left:4px;">{{ election.status if election else 'N/A' }}</strong>
+  </div>
+
+  {% if winner %}
+  <div class="winner-card">
+    {% if winner.image %}
+      <img class="winner-photo" src="{{ url_for('static', filename='images/candidates/' ~ winner.image) }}" alt="{{ winner.name }}">
+    {% else %}
+      <img class="winner-photo" src="{{ url_for('static', filename='images/icons/avatar-placeholder.svg') }}" alt="Winner avatar">
+    {% endif %}
+    <div>
+      <span class="winner-tag">🏆 Leading Candidate</span>
+      <h2 style="margin-bottom:4px;">{{ winner.name }}</h2>
+      <p style="margin:0;">{{ winner.party }} &middot; {{ winner.votes }} votes</p>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="turnout-panel">
+    <div class="stat-card">
+      <div class="stat-value">{{ total_votes }}</div>
+      <div class="stat-label">Total Votes Cast</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{{ total_voters }}</div>
+      <div class="stat-label">Total Registered Voters</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{{ turnout_pct }}%</div>
+      <div class="stat-label">Voter Turnout</div>
+    </div>
+  </div>
+
+  <div class="glass-card">
+    <h2 style="margin-bottom:20px;">Candidate-wise Results</h2>
+    {% for r in results %}
+    <div class="result-row">
+      <div class="result-row-top">
+        <div class="result-candidate">
+          {% if r.image %}
+            <img class="result-photo" src="{{ url_for('static', filename='images/candidates/' ~ r.image) }}" alt="{{ r.name }}">
+          {% else %}
+            <img class="result-photo" src="{{ url_for('static', filename='images/icons/avatar-placeholder.svg') }}" alt="avatar">
+          {% endif %}
+          <div>
+            <div class="result-name">{{ r.name }}</div>
+            <div class="result-party">{{ r.party }} &middot; {{ r.symbol }}</div>
+          </div>
+        </div>
+        <div class="result-count">
+          <div class="result-votes">{{ r.votes }}</div>
+          <div class="result-pct">{{ r.percentage }}%</div>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill {{ 'gold' if loop.first and r.votes > 0 else '' }}" data-width="{{ r.percentage }}%"></div>
+      </div>
+    </div>
+    {% else %}
+    <p>No candidates configured for this election yet.</p>
+    {% endfor %}
+  </div>
+
+  <p class="footer-bottom-note">All figures reflect this demo election's SQLite database and are for illustration only.</p>
+</div>
+{% endblock %}

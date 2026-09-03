@@ -1,0 +1,50 @@
+<div class="admin-panel-title">
+  <h2 style="margin:0;">Election Control</h2>
+</div>
+
+<div class="glass-card" style="box-shadow:none; border:1px solid var(--line); margin-bottom:24px;">
+  {% if election %}
+  <h3 style="margin-bottom:6px;">{{ election.title }}</h3>
+  <p>{{ election.description }}</p>
+  <p style="font-size:0.85rem; color:var(--ink-500);">
+    {{ election.start_date }} to {{ election.end_date }} &middot;
+    Status: <span class="pill {{ 'pill-open' if election.status == 'Open' else ('pill-closed' if election.status == 'Closed' else 'pill-pending') }}">{{ election.status }}</span>
+  </p>
+  {% else %}
+  <p>No election configured yet.</p>
+  {% endif %}
+
+  <div class="form-actions" style="margin-top:20px;">
+    <form method="POST" action="{{ url_for('admin_election') }}"><input type="hidden" name="action" value="start"><button type="submit" class="btn btn-green">Open Voting</button></form>
+    <form method="POST" action="{{ url_for('admin_election') }}"><input type="hidden" name="action" value="close"><button type="submit" class="btn btn-red">Close Voting</button></form>
+    <form method="POST" action="{{ url_for('admin_election') }}" class="confirm-reset"><input type="hidden" name="action" value="reset"><button type="submit" class="btn btn-amber">Reset Demo Election Data</button></form>
+  </div>
+</div>
+
+<div class="glass-card" style="box-shadow:none; border:1px solid var(--line);">
+  <h3 style="margin-bottom:16px;">Create a New Demo Election</h3>
+  <form method="POST" action="{{ url_for('admin_election') }}">
+    <input type="hidden" name="action" value="create">
+    <div class="form-grid">
+      <div class="form-field full">
+        <label for="e_title">Election Title</label>
+        <input type="text" id="e_title" name="title" required>
+      </div>
+      <div class="form-field full">
+        <label for="e_desc">Description</label>
+        <textarea id="e_desc" name="description"></textarea>
+      </div>
+      <div class="form-field">
+        <label for="e_start">Start Date</label>
+        <input type="date" id="e_start" name="start_date">
+      </div>
+      <div class="form-field">
+        <label for="e_end">End Date</label>
+        <input type="date" id="e_end" name="end_date">
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Create Election</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Voter ID Search{% endblock %}
+
+{% block content %}
+<section class="page-hero bg-search">
+  <div class="page-hero-inner">
+    <h1>Voter ID Search</h1>
+    <p>Look up a sample voter record using a demo Voter ID / EPIC number.</p>
+  </div>
+</section>
+
+<div class="glass-card-narrow">
+  <div class="glass-card">
+    <span class="form-badge badge-demo">Demo Data</span>
+    <h2 style="margin-bottom:6px;">Search a demo voter record</h2>
+    <p>Try one of these sample IDs: <strong>ABC1234567</strong>, <strong>ABC1234568</strong>, <strong>ABC1234569</strong>.</p>
+
+    <form method="POST" action="{{ url_for('voter_search') }}" style="margin-top:20px;">
+      <div class="form-field full">
+        <label for="voter_id">🪪 Voter ID / EPIC Number</label>
+        <div class="input-wrap">
+          <span class="field-icon">🔍</span>
+          <input type="text" id="voter_id" name="voter_id" placeholder="e.g. ABC1234567" required>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-purple btn-block">Search</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% if searched %}
+<div class="card-shell" style="margin-top:0;">
+  <div class="glass-card">
+    {% if voter %}
+      <span class="form-badge badge-demo">Sample Voter Record</span>
+      <div class="voter-profile-card" style="margin-top:18px;">
+        <div class="voter-photo-wrap">
+          {% if voter.profile_image %}
+            <img class="voter-photo" src="{{ url_for('static', filename='images/voters/' ~ voter.profile_image) }}" alt="Demo voter profile photo">
+          {% else %}
+            <img class="voter-photo" src="{{ url_for('static', filename='images/icons/avatar-placeholder.svg') }}" alt="Default avatar">
+          {% endif %}
+          <div>
+            <span class="voter-status-pill {{ 'status-verified' if voter.registration_status == 'Verified' else 'status-pending' }}">
+              {{ voter.registration_status }}
+            </span>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <div class="detail-label">Full Name</div>
+            <div class="detail-value">{{ voter.name }}</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Voter ID</div>
+            <div class="detail-value">{{ voter.voter_id }}</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Date of Birth</div>
+            <div class="detail-value">{{ voter.dob }}</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Gender</div>
+            <div class="detail-value">{{ voter.gender }}</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">State</div>
+            <div class="detail-value">{{ voter.state }}</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">District</div>
+            <div class="detail-value">{{ voter.district }}</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Assembly Constituency</div>
+            <div class="detail-value">{{ voter.assembly_constituency }}</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Polling Station</div>
+            <div class="detail-value">{{ voter.polling_station }}</div>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <div class="no-result-box">
+        <div class="big-icon">🔎</div>
+        <h3>No matching demo record found</h3>
+        <p>Double-check the Voter ID or try one of the sample IDs above.</p>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

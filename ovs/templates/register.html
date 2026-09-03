@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Voter Registration{% endblock %}
+
+{% block content %}
+<section class="page-hero bg-register">
+  <div class="page-hero-inner">
+    <h1>Voter Registration</h1>
+    <p>Create your demo voter profile to explore the registration and voting workflow.</p>
+  </div>
+</section>
+
+<div class="card-shell">
+  <div class="glass-card">
+    <span class="form-badge badge-demo">Sample / Demo Data Only</span>
+    <h2 style="margin-bottom:6px;">Create your demo voter account</h2>
+    <p>Fields marked are required. Your information is stored only in this local demo database.</p>
+
+    <form id="registerForm" method="POST" action="{{ url_for('register') }}" enctype="multipart/form-data" novalidate>
+      <div class="form-grid" style="margin-top:24px;">
+
+        <div class="form-field full" style="align-items:center;">
+          <div class="file-upload" style="max-width:220px;">
+            <img id="profilePhotoPreview" class="file-upload-preview" data-default=""
+                 src="{{ url_for('static', filename='images/icons/avatar-placeholder.svg') }}" alt="Profile preview">
+            <p style="margin:0;font-size:0.82rem;">Upload demo profile photo</p>
+            <input type="file" id="profilePhotoInput" name="profile_photo" accept="image/png, image/jpeg, image/gif, image/webp">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="name">👤 Full Name</label>
+          <input type="text" id="name" name="name" placeholder="e.g. Aarav Sharma" value="{{ form.get('name','') }}" required>
+        </div>
+
+        <div class="form-field">
+          <label for="email">📧 Email Address</label>
+          <div class="input-wrap">
+            <span class="field-icon">✉️</span>
+            <input type="email" id="email" name="email" placeholder="you@example.com" value="{{ form.get('email','') }}" required>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="mobile">📱 Mobile Number</label>
+          <div class="input-wrap">
+            <span class="field-icon">📞</span>
+            <input type="tel" id="mobile" name="mobile" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" value="{{ form.get('mobile','') }}" required>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="voter_id">🪪 Voter ID / EPIC Number (if any)</label>
+          <input type="text" id="voter_id" name="voter_id" placeholder="Leave blank to auto-generate" value="{{ form.get('voter_id','') }}">
+        </div>
+
+        <div class="form-field">
+          <label for="dob">🎂 Date of Birth</label>
+          <input type="date" id="dob" name="dob" value="{{ form.get('dob','') }}" required>
+        </div>
+
+        <div class="form-field">
+          <label for="gender">⚧ Gender</label>
+          <select id="gender" name="gender" required>
+            <option value="">Select gender</option>
+            <option value="Male" {% if form.get('gender')=='Male' %}selected{% endif %}>Male</option>
+            <option value="Female" {% if form.get('gender')=='Female' %}selected{% endif %}>Female</option>
+            <option value="Third Gender" {% if form.get('gender')=='Third Gender' %}selected{% endif %}>Third Gender</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="state">📍 State</label>
+          <input type="text" id="state" name="state" placeholder="e.g. Andhra Pradesh" value="{{ form.get('state','') }}" required>
+        </div>
+
+        <div class="form-field">
+          <label for="district">📍 District</label>
+          <input type="text" id="district" name="district" placeholder="e.g. Kurnool" value="{{ form.get('district','') }}" required>
+        </div>
+
+        <div class="form-field full">
+          <label for="address">🏠 Address</label>
+          <textarea id="address" name="address" placeholder="House no., street, area">{{ form.get('address','') }}</textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="password">🔑 Password</label>
+          <div class="password-wrap">
+            <div class="input-wrap">
+              <span class="field-icon">🔒</span>
+              <input type="password" id="password" name="password" placeholder="Minimum 6 characters" required>
+            </div>
+            <button type="button" class="toggle-pw" data-target="password">Show</button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="confirm_password">🔑 Confirm Password</label>
+          <div class="password-wrap">
+            <div class="input-wrap">
+              <span class="field-icon">🔒</span>
+              <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter password" required>
+            </div>
+            <button type="button" class="toggle-pw" data-target="confirm_password">Show</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-green">Register</button>
+        <button type="button" id="resetFormBtn" class="btn btn-amber">Clear / Reset</button>
+      </div>
+    </form>
+
+    <div class="form-footer-link">Already registered? <a href="{{ url_for('login') }}">Log in here</a></div>
+  </div>
+</div>
+{% endblock %}

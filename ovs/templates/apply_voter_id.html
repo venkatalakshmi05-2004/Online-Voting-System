@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Apply for Voter ID{% endblock %}
+
+{% block content %}
+<section class="page-hero bg-apply">
+  <div class="page-hero-inner">
+    <h1>Apply for Voter ID</h1>
+    <p>New voter registration in India is handled through the Election Commission of India's official voter services.</p>
+  </div>
+</section>
+
+<div class="card-shell">
+  <div class="eci-card">
+    <div class="big-icon">🏛️</div>
+    <h2>Apply on the Official ECI Portal</h2>
+    <p style="max-width:560px;margin:10px auto 0;">
+      This demo application cannot issue a real Voter ID / EPIC card. New voter registration
+      generally uses <strong>Form 6</strong> for eligible Indian citizens, submitted through the
+      Election Commission of India's official Voters' Services Portal.
+    </p>
+    <div style="margin-top:26px;">
+      <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener" class="btn btn-teal">Apply on Official ECI Portal</a>
+    </div>
+
+    <div class="eci-steps">
+      <div class="eci-step">
+        <div class="step-num">1</div>
+        <h3 style="font-size:1rem;">Check Eligibility</h3>
+        <p style="font-size:0.86rem;">Confirm you are an Indian citizen aged 18 or above on the qualifying date.</p>
+      </div>
+      <div class="eci-step">
+        <div class="step-num">2</div>
+        <h3 style="font-size:1rem;">Submit Form 6</h3>
+        <p style="font-size:0.86rem;">Fill Form 6 on the official portal with identity and address proof documents.</p>
+      </div>
+      <div class="eci-step">
+        <div class="step-num">3</div>
+        <h3 style="font-size:1rem;">Verification & Issue</h3>
+        <p style="font-size:0.86rem;">A Booth Level Officer verifies your details before your EPIC is issued.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:28px;">
+    <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener" class="feature-card" style="text-align:center;">
+      <div class="feature-icon icon-cyan" style="margin:0 auto 14px;">📋</div>
+      <h3>Check Application Status</h3>
+      <p>Track the status of an existing voter registration application on the official portal.</p>
+    </a>
+    <a href="https://electoralsearch.eci.gov.in/" target="_blank" rel="noopener" class="feature-card" style="text-align:center;">
+      <div class="feature-icon icon-purple" style="margin:0 auto 14px;">🔍</div>
+      <h3>Search Your Name in Electoral Roll</h3>
+      <p>Verify whether your name already appears in the official electoral roll.</p>
+    </a>
+  </div>
+
+  <div class="glass-card" style="margin-top:28px; text-align:center;">
+    <p style="margin:0;font-size:0.88rem;">
+      ⚠️ This page provides informational links only. It does not submit any data to the
+      Election Commission of India. All official applications must be completed on
+      <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener" style="color:var(--indigo-600); font-weight:600;">voters.eci.gov.in</a>.
+    </p>
+  </div>
+</div>
+{% endblock %}

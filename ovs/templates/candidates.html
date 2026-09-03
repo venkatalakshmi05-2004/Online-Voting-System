@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Candidates{% endblock %}
+
+{% block content %}
+<section class="page-hero bg-candidates">
+  <div class="page-hero-inner">
+    <h1>Meet the Candidates</h1>
+    <p>Explore profiles, parties, and election symbols for this demo election.</p>
+  </div>
+</section>
+
+<div class="card-shell">
+  <div class="form-field full" style="max-width:420px;margin:0 auto 30px;">
+    <div class="input-wrap">
+      <span class="field-icon">🔍</span>
+      <input type="text" id="candidateSearch" placeholder="Search candidates or parties...">
+    </div>
+  </div>
+
+  <div class="grid grid-4">
+    {% for c in candidates %}
+    <div class="candidate-card candidate-grid-item">
+      <div class="candidate-photo-band">
+        {% if c.image %}
+          <img class="candidate-photo" src="{{ url_for('static', filename='images/candidates/' ~ c.image) }}" alt="{{ c.name }}">
+        {% else %}
+          <img class="candidate-photo" src="{{ url_for('static', filename='images/icons/avatar-placeholder.svg') }}" alt="Candidate avatar">
+        {% endif %}
+        <span class="candidate-symbol-badge">{{ c.symbol }}</span>
+      </div>
+      <div class="candidate-body">
+        <h3>{{ c.name }}</h3>
+        <span class="candidate-party">{{ c.party }}</span>
+        <p>{{ c.description }}</p>
+        <div class="candidate-constituency">📍 {{ c.constituency }} Constituency</div>
+      </div>
+    </div>
+    {% else %}
+    <p>No candidates have been added yet.</p>
+    {% endfor %}
+  </div>
+
+  <div class="text-center" style="margin-top:36px;">
+    <a href="{{ url_for('vote') }}" class="btn btn-purple">Proceed to Vote</a>
+  </div>
+</div>
+{% endblock %}

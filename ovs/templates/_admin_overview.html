@@ -1,0 +1,54 @@
+<div class="admin-panel-title">
+  <h2 style="margin:0;">Dashboard Overview</h2>
+  <div class="admin-toolbar">
+    <a href="{{ url_for('admin_candidates') }}" class="btn btn-primary btn-sm">Add Candidate</a>
+    <a href="{{ url_for('admin_election') }}" class="btn btn-green btn-sm">Open Voting</a>
+    <a href="{{ url_for('admin_election') }}" class="btn btn-red btn-sm">Close Voting</a>
+  </div>
+</div>
+
+<h3 style="margin-bottom:14px;">Candidate Standings</h3>
+<table class="data-table">
+  <thead>
+    <tr><th>Candidate</th><th>Party</th><th>Votes</th><th>Share</th></tr>
+  </thead>
+  <tbody>
+    {% for c in candidates %}
+    <tr>
+      <td style="display:flex;align-items:center;gap:10px;">
+        {% if c.image %}
+          <img class="mini-table-photo" src="{{ url_for('static', filename='images/candidates/' ~ c.image) }}" alt="{{ c.name }}">
+        {% else %}
+          <img class="mini-table-photo" src="{{ url_for('static', filename='images/icons/avatar-placeholder.svg') }}" alt="avatar">
+        {% endif %}
+        {{ c.name }}
+      </td>
+      <td>{{ c.party }}</td>
+      <td>{{ c.votes }}</td>
+      <td>{{ ((c.votes / total_votes * 100) | round(1)) if total_votes else 0 }}%</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">No candidates added yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h3 style="margin:28px 0 14px;">Recently Registered Voters</h3>
+<table class="data-table">
+  <thead>
+    <tr><th>Name</th><th>Voter ID</th><th>State</th><th>Status</th><th>Voted?</th></tr>
+  </thead>
+  <tbody>
+    {% for v in voters[:6] %}
+    <tr>
+      <td>{{ v.name }}</td>
+      <td>{{ v.voter_id }}</td>
+      <td>{{ v.state }}</td>
+      <td><span class="pill {{ 'pill-yes' if v.registration_status == 'Verified' else 'pill-pending' }}">{{ v.registration_status }}</span></td>
+      <td><span class="pill {{ 'pill-yes' if v.has_voted else 'pill-no' }}">{{ 'Yes' if v.has_voted else 'No' }}</span></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No voters registered yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>

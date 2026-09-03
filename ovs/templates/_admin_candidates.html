@@ -1,0 +1,89 @@
+<div class="admin-panel-title">
+  <h2 style="margin:0;">Manage Candidates</h2>
+</div>
+
+<div class="glass-card" style="box-shadow:none; border:1px solid var(--line); margin-bottom:28px;">
+  <h3 style="margin-bottom:16px;">Add New Candidate</h3>
+  <form method="POST" action="{{ url_for('admin_candidates') }}" enctype="multipart/form-data">
+    <input type="hidden" name="action" value="add">
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="c_name">Candidate Name</label>
+        <input type="text" id="c_name" name="name" required>
+      </div>
+      <div class="form-field">
+        <label for="c_party">Party Name</label>
+        <input type="text" id="c_party" name="party" required>
+      </div>
+      <div class="form-field">
+        <label for="c_symbol">Election Symbol</label>
+        <input type="text" id="c_symbol" name="symbol" placeholder="e.g. 🌻 Sunflower">
+      </div>
+      <div class="form-field">
+        <label for="c_constituency">Constituency</label>
+        <input type="text" id="c_constituency" name="constituency">
+      </div>
+      <div class="form-field full">
+        <label for="c_description">Short Description</label>
+        <textarea id="c_description" name="description"></textarea>
+      </div>
+      <div class="form-field">
+        <label for="c_image">Candidate Photo</label>
+        <input type="file" id="c_image" name="image" accept="image/png, image/jpeg, image/gif, image/webp">
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Add Candidate</button>
+    </div>
+  </form>
+</div>
+
+<h3 style="margin-bottom:14px;">Current Candidates</h3>
+<table class="data-table">
+  <thead>
+    <tr><th>Photo</th><th>Name</th><th>Party</th><th>Symbol</th><th>Votes</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    {% for c in candidates %}
+    <tr>
+      <td>
+        {% if c.image %}
+          <img class="mini-table-photo" src="{{ url_for('static', filename='images/candidates/' ~ c.image) }}" alt="{{ c.name }}">
+        {% else %}
+          <img class="mini-table-photo" src="{{ url_for('static', filename='images/icons/avatar-placeholder.svg') }}" alt="avatar">
+        {% endif %}
+      </td>
+      <td>{{ c.name }}</td>
+      <td>{{ c.party }}</td>
+      <td>{{ c.symbol }}</td>
+      <td>{{ c.votes }}</td>
+      <td style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm edit-candidate-btn" data-id="{{ c.id }}">Edit</button>
+        <form method="POST" action="{{ url_for('admin_candidates') }}" class="confirm-delete">
+          <input type="hidden" name="action" value="delete">
+          <input type="hidden" name="candidate_id" value="{{ c.id }}">
+          <button type="submit" class="btn btn-red btn-sm">Delete</button>
+        </form>
+      </td>
+    </tr>
+    <tr id="edit-row-{{ c.id }}" style="display:none;">
+      <td colspan="6">
+        <form method="POST" action="{{ url_for('admin_candidates') }}" style="padding:14px; background:#fafaff; border-radius:12px;">
+          <input type="hidden" name="action" value="edit">
+          <input type="hidden" name="candidate_id" value="{{ c.id }}">
+          <div class="form-grid">
+            <div class="form-field"><label>Name</label><input type="text" name="name" value="{{ c.name }}"></div>
+            <div class="form-field"><label>Party</label><input type="text" name="party" value="{{ c.party }}"></div>
+            <div class="form-field"><label>Symbol</label><input type="text" name="symbol" value="{{ c.symbol }}"></div>
+            <div class="form-field"><label>Constituency</label><input type="text" name="constituency" value="{{ c.constituency }}"></div>
+            <div class="form-field full"><label>Description</label><textarea name="description">{{ c.description }}</textarea></div>
+          </div>
+          <div class="form-actions"><button type="submit" class="btn btn-green btn-sm">Save Changes</button></div>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">No candidates added yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Voter Login{% endblock %}
+
+{% block content %}
+<section class="page-hero bg-login">
+  <div class="page-hero-inner">
+    <h1>Voter Login</h1>
+    <p>Sign in to your demo voter account to cast your vote.</p>
+  </div>
+</section>
+
+<div class="glass-card-narrow">
+  <div class="glass-card">
+    <span class="form-badge badge-demo">Sample / Demo Data Only</span>
+    <h2 style="margin-bottom:6px;">Welcome back</h2>
+    <p>Try demo Voter ID <strong>ABC1234567</strong> with password <strong>Voter@123</strong>.</p>
+
+    <form method="POST" action="{{ url_for('login') }}" style="margin-top:20px;">
+      <div class="form-field full" style="margin-bottom:18px;">
+        <label for="identifier">🪪 Voter ID or Email</label>
+        <div class="input-wrap">
+          <span class="field-icon">🪪</span>
+          <input type="text" id="identifier" name="identifier" placeholder="Voter ID or email address" required>
+        </div>
+      </div>
+
+      <div class="form-field full">
+        <label for="loginPassword">🔑 Password</label>
+        <div class="password-wrap">
+          <div class="input-wrap">
+            <span class="field-icon">🔒</span>
+            <input type="password" id="loginPassword" name="password" placeholder="Your password" required>
+          </div>
+          <button type="button" class="toggle-pw" data-target="loginPassword">Show</button>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+      </div>
+    </form>
+
+    <div class="divider"></div>
+    <p class="text-center" style="font-size:0.85rem;">
+      <a href="#" onclick="alert('This is a demo system. Password reset is not available. Use the sample credentials shown above.'); return false;">Forgot Password?</a>
+    </p>
+    <div class="form-footer-link">New here? <a href="{{ url_for('register') }}">Register as a voter</a></div>
+  </div>
+</div>
+{% endblock %}

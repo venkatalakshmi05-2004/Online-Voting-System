@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<section class="page-hero bg-admin" style="padding-bottom:70px;">
+  <div class="page-hero-inner">
+    <h1>Administrator Dashboard</h1>
+    <p>Signed in as {{ session.get('admin_username', 'admin') }}</p>
+  </div>
+</section>
+
+<div class="admin-shell">
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-title">Manage Election</div>
+    <nav class="admin-nav">
+      <a href="{{ url_for('admin_dashboard') }}" class="{{ 'active' if not section }}">📊 Overview</a>
+      <a href="{{ url_for('admin_candidates') }}" class="{{ 'active' if section == 'candidates' }}">🧑‍⚖️ Manage Candidates</a>
+      <a href="{{ url_for('admin_voters') }}" class="{{ 'active' if section == 'voters' }}">👥 View Voters</a>
+      <a href="{{ url_for('admin_election') }}" class="{{ 'active' if section == 'election' }}">🗳️ Election Control</a>
+      <a href="{{ url_for('admin_results') }}" class="{{ 'active' if section == 'results' }}">📈 Results</a>
+      <a href="{{ url_for('admin_results_export') }}">⬇️ Export Results</a>
+      <a href="{{ url_for('admin_logout') }}">🚪 Logout</a>
+    </nav>
+  </aside>
+
+  <div class="admin-content">
+
+    <div class="admin-cards">
+      <div class="admin-stat stat-a"><div class="num" data-count="{{ total_voters }}">0</div><div class="lbl">Registered Voters</div></div>
+      <div class="admin-stat stat-b"><div class="num" data-count="{{ total_votes }}">0</div><div class="lbl">Total Votes</div></div>
+      <div class="admin-stat stat-c"><div class="num" data-count="{{ total_candidates }}">0</div><div class="lbl">Total Candidates</div></div>
+      <div class="admin-stat stat-d"><div class="num">{{ election.status if election else 'N/A' }}</div><div class="lbl">Voting Status</div></div>
+      <div class="admin-stat stat-e"><div class="num" data-count="{{ votes_remaining }}">0</div><div class="lbl">Votes Remaining</div></div>
+      <div class="admin-stat stat-f"><div class="num">{{ turnout_pct }}%</div><div class="lbl">Voter Turnout</div></div>
+    </div>
+
+    {% if section == 'candidates' %}
+      {% include "_admin_candidates.html" %}
+    {% elif section == 'voters' %}
+      {% include "_admin_voters.html" %}
+    {% elif section == 'election' %}
+      {% include "_admin_election.html" %}
+    {% elif section == 'results' %}
+      {% include "_admin_results.html" %}
+    {% else %}
+      {% include "_admin_overview.html" %}
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}
